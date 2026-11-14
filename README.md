@@ -71,8 +71,8 @@
 ### Building now
 
 <!-- INKFERENCE:BUILDING:START -->
-- <img src="https://img.shields.io/badge/%E2%97%8F%20BUILDING-E07B24?style=flat-square" alt="BUILDING" height="18" /> **[Canopy](https://inkference.app/project/d74eb177-41f2-4463-830b-18ad30f998f1)**
 - <img src="https://img.shields.io/badge/%E2%97%8F%20BUILDING-E07B24?style=flat-square" alt="BUILDING" height="18" /> **[RSX Mars Rover 2026-2027](https://inkference.app/project/53ae031c-ca62-404e-9aa4-e70ffa1806dd)** <sub>(contributor)</sub>: Building a Mars rover with UofT's Robotics for Space Exploration team to compete in…
+- <img src="https://img.shields.io/badge/%E2%97%8F%20BUILDING-E07B24?style=flat-square" alt="BUILDING" height="18" /> **[Canopy](https://inkference.app/project/d74eb177-41f2-4463-830b-18ad30f998f1)**
 - <img src="https://img.shields.io/badge/%E2%97%8F%20IDEA-4C6EF5?style=flat-square" alt="IDEA" height="18" /> **[DYANNA](https://inkference.app/project/c6e40575-c0ff-4fba-bc54-d50334fd8bb5)**: This is my personal AI companion built from scratch, with voice, vision, and a robotic…
 <!-- INKFERENCE:BUILDING:END -->
 
