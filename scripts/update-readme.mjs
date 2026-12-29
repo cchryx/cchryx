@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Rebuilds the Inkference sections of README.md from the Inkference API.
-// Reads only what everyone can see, so it needs no key. Node 20 or newer.
+// Needs INKFERENCE_API_KEY in the environment. Node 20 or newer.
 
 import { readFile, writeFile } from "node:fs/promises";
 
 const SITE = "https://inkference.com";
-const HANDLE = "cchryx";
+const KEY = process.env.INKFERENCE_API_KEY;
 const README = process.env.README_PATH ?? "README.md";
 
 // Project titles to leave out (case does not matter).
@@ -33,8 +33,8 @@ const STAGES = {
 };
 
 async function call(path) {
-  const res = await fetch(`${SITE}/v1/people/${HANDLE}${path}`, {
-    headers: { Accept: "application/json" },
+  const res = await fetch(`${SITE}/v1/public${path}`, {
+    headers: { Authorization: `Bearer ${KEY}`, Accept: "application/json" },
   });
   if (!res.ok) {
     throw new Error(`GET ${path} failed with ${res.status}: ${await res.text()}`);
@@ -68,8 +68,8 @@ function stageBadge(stage) {
   return `<img src="https://img.shields.io/badge/${shieldText(`● ${stage.label}`)}-${stage.color}?style=flat-square" alt="${stage.label}" height="18" />`;
 }
 
-function activeLine(p) {
-  const role = p.owner.handle === HANDLE ? "" : " <sub>(contributor)</sub>";
+function activeLine(p, me) {
+  const role = p.owner.handle === me ? "" : " <sub>(contributor)</sub>";
   const summary = p.summary ? `: ${short(p.summary)}` : "";
   return `- ${stageBadge(stageOf(p))} **[${text(p.name)}](${SITE}/project/${p.id})**${role}${summary}`;
 }
@@ -94,9 +94,11 @@ function replaceSection(readme, name, body) {
 }
 
 async function main() {
+  if (!KEY) throw new Error("Set INKFERENCE_API_KEY first.");
+
   const hidden = new Set(HIDE.map((t) => t.toLowerCase()));
-  const [all, person] = await Promise.all([allProjects(), call("")]);
-  if (person.state !== "open") throw new Error(`The profile of ${HANDLE} is not public.`);
+  const [all, person] = await Promise.all([allProjects(), call("/profile")]);
+  if (person.state !== "open") throw new Error("Your profile is not public.");
   const projects = all.filter((p) => stageOf(p) && !hidden.has(p.name.toLowerCase()));
 
   const order = { BUILDING: 0, IDEA: 1 };
@@ -105,7 +107,7 @@ async function main() {
     .sort((a, b) => order[stageOf(a).label] - order[stageOf(b).label]);
 
   let readme = await readFile(README, "utf8");
-  readme = replaceSection(readme, "BUILDING", active.map(activeLine).join("\n") || "_Nothing right now._");
+  readme = replaceSection(readme, "BUILDING", active.map((p) => activeLine(p, person.person.handle)).join("\n") || "_Nothing right now._");
   readme = replaceSection(readme, "SKILLS", skillBadges(person.details.profile.skills ?? [], all));
   await writeFile(README, readme);
 
