@@ -20,8 +20,6 @@ jobs:
 
       - name: Rebuild README from Inkference
         run: node scripts/update-readme.mjs
-        env:
-          INKFERENCE_API_KEY: ${{ secrets.INKFERENCE_API_KEY }}
 
       - name: Commit if anything changed
         run: |
