@@ -1,7 +1,7 @@
 <a href="https://inkference.com/people/cchryx">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
-    <img src="assets/header-light.svg" alt="Chris Chen. CS Specialist and Physics Minor at the University of Toronto. Founder of Inkference." width="100%" />
+    <img src="assets/header-light.svg" alt="Chris Chen. CS Specialist at the University of Toronto. Founder of Inkference." width="100%" />
   </picture>
 </a>
 
